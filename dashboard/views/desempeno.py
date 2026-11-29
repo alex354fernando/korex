@@ -63,12 +63,12 @@ if pooled:
         fig.update_layout(height=430, yaxis_autorange="reversed", margin=dict(t=20))
         st.plotly_chart(fig, width="stretch")
 with t4:
-    names = {"A": "KORE-X", "B": "Tamizaje sin creatinina", "rule_tree": "Regla (árbol con TFGe)", "prior": "Sin información"}
+    names = {"A": "KORE-X", "B": "Tamizaje sin creatinina", "prior": "Sin información"}
     keys = {**MAIN, "accuracy": "Exactitud", "qwk": "κ ponderado", "mae_ordinal": "Error medio (estadios)",
             "brier": "Brier", "ece": "ECE (calibración)"}
     st.markdown("**Comparación de modelos**")
     st.dataframe(pd.DataFrame({names[g]: {lbl: f"{ev[g][k]['mean']:.3f} ± {ev[g][k]['std']:.3f}" for k, lbl in keys.items() if k in ev[g]}
-                               for g in ("A", "B", "rule_tree", "prior") if g in ev}), width="stretch")
+                               for g in ("A", "B", "prior") if g in ev}), width="stretch")
     cmp_ = ev.get("comparison", {}).get("f1_macro")
     if cmp_:
         from korex.stats import MODEL_NAMES
